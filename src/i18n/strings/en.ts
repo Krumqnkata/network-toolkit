@@ -193,6 +193,10 @@ export const en = {
         name: 'Provider Report',
         description: 'Do you get the speed you pay for? Automatic tests and a report',
       },
+      'no-internet': {
+        name: 'Why No Internet?',
+        description: 'Find where the connection breaks and how to fix it',
+      },
       'network-map': {
         name: 'Network Map',
         description: 'Draw your network: internet path, router and devices',
@@ -783,6 +787,7 @@ export const en = {
     latencyHint: 'How quickly sites answer. Lower is better.',
     gatewayLabel: 'Router',
     noReply: 'no reply',
+    findWhy: 'Find out why',
     moreTools: 'More tools',
     technical: 'Technical details',
     technicalHint: 'IP addresses, DNS, channel and other details',
@@ -1038,6 +1043,195 @@ export const en = {
     reportPlan: (down: string, up: string) => `Plan: ${down} / ${up} Mbps`,
     reportPeriod: (from: string, to: string) => `Period: ${from} – ${to}`,
     reportTests: 'Tests',
+  },
+  noInternet: {
+    intro:
+      'Finds where the connection breaks: the phone, Wi-Fi or cable, the router, your provider, website names, a sign-in page or secure websites — and tells you how to fix it.',
+    run: 'Find the problem',
+    again: 'Check again',
+    running: 'Checking each part of the connection…',
+    steps: {
+      phone: 'This phone',
+      connection: {
+        wifi: 'Wi-Fi connection',
+        ethernet: 'Cable (Ethernet)',
+        cellular: 'Mobile network',
+        none: 'Connection',
+        other: 'Connection',
+      },
+      address: 'Address from the router',
+      addressCellular: 'Address from the operator',
+      router: 'Router',
+      provider: 'Line to the provider',
+      providerCellular: 'Operator',
+      internet: 'Internet',
+      dns: 'Website names (DNS)',
+      portal: 'Sign-in page',
+      web: 'Secure websites (HTTPS)',
+    },
+    states: {
+      ok: 'Works',
+      warn: 'Weak',
+      fail: 'Broken here',
+      skip: 'Not checked',
+      pending: 'Checking…',
+    },
+    allGood: {
+      title: 'The internet works',
+      body: 'Every part works from this phone. If an app or a website still fails, the problem is there — check it below.',
+    },
+    whatToDo: 'What to do',
+    causes: {
+      airplane: {
+        title: 'Airplane mode is on',
+        steps: () => [
+          'Turn off airplane mode in quick settings.',
+          'Then turn on Wi-Fi or mobile data.',
+        ],
+      },
+      'wifi-off': {
+        title: 'Wi-Fi and mobile data are off',
+        steps: () => [
+          'Turn on Wi-Fi in quick settings and choose your network.',
+          'Or turn on mobile data.',
+        ],
+      },
+      'not-connected': {
+        title: 'Not connected to any network',
+        steps: () => [
+          'Open Wi-Fi settings and tap your network.',
+          'If it does not connect, tap “Forget” and join again with the password.',
+          'Check that the router is on — its Wi-Fi light should be lit.',
+          'Using a cable? Check that the adapter is plugged into the phone.',
+        ],
+      },
+      'cable-no-link': {
+        title: 'The cable has no connection',
+        steps: () => [
+          'Push the cable firmly into the adapter and into the router.',
+          'Try another port on the router, and another cable.',
+          'Look at the light next to the router’s port: no light means no link.',
+          'Unplug the adapter from the phone and plug it in again.',
+        ],
+      },
+      'no-address': {
+        title: 'The router did not give this phone an address',
+        steps: () => [
+          'Turn Wi-Fi off and on, or unplug and replug the cable.',
+          'Restart the router: unplug it for 30 seconds.',
+          'If it continues, the router may be full or blocking new devices (MAC filter) — check its settings.',
+        ],
+      },
+      'no-gateway': {
+        title: 'This network has no way out',
+        why: () => 'The network gave an address but no router.',
+        steps: () => [
+          'Restart the router.',
+          'On a guest or office network, ask its administrator.',
+        ],
+      },
+      'router-down': {
+        title: 'The router does not answer',
+        steps: () => [
+          'Restart the router: unplug it for 30 seconds, then wait 2 minutes.',
+          'Check its lights. If none are on, check the power supply.',
+          'If other devices work, turn this phone’s Wi-Fi off and on.',
+        ],
+      },
+      'router-offline': {
+        title: 'Your router has no internet',
+        why: () => 'The router works, but nothing gets past it.',
+        steps: () => [
+          'Check the cable from the modem or fiber box to the router’s WAN / Internet port.',
+          'Restart the modem first, then the router.',
+          'Check your provider’s outage page or call them — and that the bill is paid.',
+        ],
+      },
+      'mobile-data': {
+        title: 'Mobile data gives no internet',
+        steps: () => [
+          'Check your balance and data allowance.',
+          'Turn airplane mode on and off to reconnect.',
+          'Check the mobile data settings: APN and, abroad, roaming.',
+        ],
+      },
+      'provider-outage': {
+        title: 'Your provider cannot reach the internet',
+        why: () =>
+          'Your router and the line to the provider work, but the internet behind them does not answer. This is usually an outage at the provider.',
+        steps: () => [
+          'Wait a few minutes, then check again.',
+          'If it continues, call your provider.',
+        ],
+      },
+      'private-dns': {
+        title: 'Private DNS does not work',
+        why: (server: string) => `Private DNS is set to “${server}”, which does not answer.`,
+        steps: () => ['Open Settings → Network → Private DNS and choose “Automatic”.'],
+      },
+      'dns-router': {
+        title: 'Website names do not work',
+        why: () => 'The internet works, but the router’s name server does not answer.',
+        steps: () => [
+          'Restart the router.',
+          'Or set Private DNS to dns.google in Settings → Network → Private DNS.',
+        ],
+      },
+      'dns-blocked': {
+        title: 'Website names are blocked',
+        why: () => 'No name server answers on this network — a firewall may block them.',
+        steps: () => ['Try Private DNS (dns.google), or ask the network’s administrator.'],
+      },
+      'sign-in': {
+        title: 'This network needs you to sign in',
+        why: () => 'Hotels, cafés and airports show a sign-in page first.',
+        steps: () => ['Open the sign-in page and accept the terms or enter the code.'],
+      },
+      clock: {
+        title: 'The phone’s clock is wrong',
+        why: (offBy: string) => `It is off by ${offBy}. Secure websites refuse a wrong clock.`,
+        steps: () => ['Open Settings → Date & time and turn on “Set automatically”.'],
+      },
+      'https-blocked': {
+        title: 'Secure websites are blocked',
+        why: () =>
+          'The internet works, but secure (HTTPS) connections fail — a firewall or filter on this network blocks them.',
+        steps: () => ['Try another network, or ask its administrator.'],
+      },
+    },
+    minutes: (n: number) => (n >= 120 ? `${Math.round(n / 60)} hours` : `${n} minutes`),
+    notes: {
+      'weak-wifi': 'The Wi-Fi signal is weak. Move closer to the router.',
+      'weak-cellular': 'The mobile signal is weak.',
+      vpn: 'A VPN is on. If something fails, turn it off and check again.',
+      'ethernet-no-internet':
+        'The cable is connected but has no internet, so the phone uses Wi-Fi instead.',
+      'router-ignores-ping':
+        'The router ignores test probes but passes traffic — normal for some routers.',
+      'android-unvalidated':
+        'Android marks this network as “no internet”, but everything here works. Some services may still be blocked.',
+    },
+    openSignIn: 'Open sign-in page',
+    openSettings: 'Open settings',
+    openWifi: 'Open Wi-Fi settings',
+    share: 'Share result',
+    site: {
+      title: 'Is it just one website?',
+      placeholder: 'For example: facebook.com',
+      label: 'Website',
+      check: 'Check website',
+      checking: 'Checking…',
+      results: {
+        works: (host: string) =>
+          `${host} works from here — the problem is in the app or your account.`,
+        'no-name': (host: string) => `${host} was not found — check the spelling.`,
+        'no-answer': (host: string) =>
+          `${host} does not answer — it is probably down or blocked here.`,
+        'no-https': (host: string) => `${host} answers, but its secure page fails.`,
+        invalid: () => 'Type a website address, like example.com.',
+      },
+    },
+    reportTitle: 'Network Toolkit — why is there no internet?',
   },
   survey: {
     intro:

@@ -64,6 +64,19 @@ export const networkSnapshotSchema = z.object({
   deviceName: z.string().nullable(),
   locationPermission: z.boolean(),
   locationEnabled: z.boolean(),
+  airplaneMode: z.boolean().nullable().optional(),
+  wifiEnabled: z.boolean().nullable().optional(),
+  ethernet: z
+    .object({
+      adapter: z.boolean(),
+      linkUp: z.boolean(),
+      hasAddress: z.boolean(),
+      active: z.boolean(),
+      validated: z.boolean(),
+      gateway: z.string().nullable(),
+    })
+    .nullable()
+    .optional(),
 }) satisfies z.ZodType<NetworkSnapshot>;
 
 /** Validates raw native output. Exported for tests. */

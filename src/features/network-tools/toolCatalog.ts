@@ -18,7 +18,8 @@ export type ToolId =
   | 'network-map'
   | 'wifi-survey'
   | 'security-check'
-  | 'provider-report';
+  | 'provider-report'
+  | 'no-internet';
 
 /** Groups shown on the Tools tab, from everyday checks to expert tools. */
 export type ToolCategory = 'check' | 'network' | 'lookup' | 'web';
@@ -42,6 +43,7 @@ export interface ToolDefinition {
 export const TOOL_CATEGORIES: readonly ToolCategory[] = ['check', 'network', 'lookup', 'web'];
 
 export const TOOLS: readonly ToolDefinition[] = [
+  { id: 'no-internet', category: 'check', icon: 'search', status: 'available', milestone: 14 },
   { id: 'health-check', category: 'check', icon: 'heart', status: 'available', milestone: 8 },
   { id: 'wifi-survey', category: 'check', icon: 'wifi', status: 'available', milestone: 11 },
   { id: 'speed-test', category: 'check', icon: 'gauge', status: 'available', milestone: 7 },

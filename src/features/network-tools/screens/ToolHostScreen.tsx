@@ -16,6 +16,7 @@ import { ConnectionMonitorScreen } from '../../connection-monitor/screens/Connec
 import { HealthCheckScreen } from '../../health-check/screens/HealthCheckScreen';
 import { TopologyContent } from '../../topology/screens/TopologyContent';
 import { ProviderReportScreen } from '../../provider-report/screens/ProviderReportScreen';
+import { NoInternetScreen } from '../../no-internet/screens/NoInternetScreen';
 import { SecurityCheckScreen } from '../../security-check/screens/SecurityCheckScreen';
 import { WifiSurveyScreen } from '../../wifi-survey/screens/WifiSurveyScreen';
 import { BluetoothContent } from '../../bluetooth/screens/BluetoothContent';
@@ -57,6 +58,7 @@ export const TOOL_SCREENS: Partial<Record<ToolId, React.ComponentType<ToolScreen
   'wifi-survey': WifiSurveyScreen,
   'security-check': SecurityCheckScreen,
   'provider-report': ProviderReportScreen,
+  'no-internet': NoInternetScreen,
 };
 
 function NetworkMapScreen() {

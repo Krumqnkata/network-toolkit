@@ -29,15 +29,15 @@ native app.
 Planned feature modules. The **Status** column reflects what is actually
 implemented in the current code.
 
-| Module                   | Highlights                                                                                     | Status    |
-| ------------------------ | ---------------------------------------------------------------------------------------------- | --------- |
-| **Dashboard**            | Connection type, IP, gateway, DNS, Wi-Fi signal, internet reachability, quick access to tools  | Available |
-| **Wi-Fi Analyzer**       | 2.4 / 5 / 6 GHz scans, channels, overlap analysis, signal history, Wi-Fi by room               | Available |
-| **Network Tools**        | Ping, traceroute, DNS & reverse DNS, reachability, HTTP headers, TLS certificates, IP info     | Available |
-| **LAN Scanner**          | Device discovery and identification, network map, port scanner, security check                 | Available |
-| **Internet Diagnostics** | Speed test with bufferbloat and packet loss; provider report with automatic tests              | Available |
-| **Advanced Diagnostics** | Connection monitoring, outage tracking, "where is the problem?" per-segment diagnosis, reports | Available |
-| **Network Map**          | Self-building topology: path to the internet, router, mesh access points, LAN and Bluetooth    | Available |
+| Module                   | Highlights                                                                                    | Status    |
+| ------------------------ | --------------------------------------------------------------------------------------------- | --------- |
+| **Dashboard**            | Connection type, IP, gateway, DNS, Wi-Fi signal, internet reachability, quick access to tools | Available |
+| **Wi-Fi Analyzer**       | 2.4 / 5 / 6 GHz scans, channels, overlap analysis, signal history, Wi-Fi by room              | Available |
+| **Network Tools**        | Ping, traceroute, DNS & reverse DNS, reachability, HTTP headers, TLS certificates, IP info    | Available |
+| **LAN Scanner**          | Device discovery and identification, network map, port scanner, security check                | Available |
+| **Internet Diagnostics** | Speed test with bufferbloat and packet loss; provider report with automatic tests             | Available |
+| **Advanced Diagnostics** | "Why no internet?" step by step (Wi-Fi, Ethernet, mobile), connection monitoring, reports     | Available |
+| **Network Map**          | Self-building topology: path to the internet, router, mesh access points, LAN and Bluetooth   | Available |
 
 Design principles:
 

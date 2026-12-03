@@ -33,6 +33,26 @@ data class NetworkSnapshot(
     val deviceName: String?,
     val locationPermission: Boolean,
     val locationEnabled: Boolean,
+    /** Airplane mode switch (Settings.Global). */
+    val airplaneMode: Boolean?,
+    /** The Wi-Fi switch, which can be on while no network is joined. */
+    val wifiEnabled: Boolean?,
+    /** A wired adapter (USB-C Ethernet), whether or not it is the active network. */
+    val ethernet: EthernetState?,
+)
+
+data class EthernetState(
+    /** An `eth*` interface exists: an adapter is plugged in. */
+    val adapter: Boolean,
+    /** The interface is up or Android has a wired network: the cable has a link. */
+    val linkUp: Boolean,
+    /** The wired network got an IPv4 address (DHCP worked). */
+    val hasAddress: Boolean,
+    /** Android uses the wired network for the internet. */
+    val active: Boolean,
+    /** Android checked that the wired network reaches the internet. */
+    val validated: Boolean,
+    val gateway: String?,
 )
 
 data class IpAddress(
@@ -124,4 +144,22 @@ fun NetworkSnapshot.toWritableMap(): WritableMap =
         putString("deviceName", deviceName)
         putBoolean("locationPermission", locationPermission)
         putBoolean("locationEnabled", locationEnabled)
+        putNullableBoolean("airplaneMode", airplaneMode)
+        putNullableBoolean("wifiEnabled", wifiEnabled)
+        val wired = ethernet
+        if (wired == null) {
+            putNull("ethernet")
+        } else {
+            putMap(
+                "ethernet",
+                Arguments.createMap().apply {
+                    putBoolean("adapter", wired.adapter)
+                    putBoolean("linkUp", wired.linkUp)
+                    putBoolean("hasAddress", wired.hasAddress)
+                    putBoolean("active", wired.active)
+                    putBoolean("validated", wired.validated)
+                    putString("gateway", wired.gateway)
+                },
+            )
+        }
     }

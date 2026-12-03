@@ -339,6 +339,15 @@ export function DashboardScreen() {
         </View>
       ) : null}
 
+      {summary === 'offline' || summary === 'no-internet' || summary === 'portal' ? (
+        <Button
+          testID="home-find-why"
+          label={t.findWhy}
+          onPress={() => navigation.navigate('Tool', { toolId: 'no-internet' })}
+          block
+        />
+      ) : null}
+
       <View style={[styles.row, { marginTop: theme.spacing.sm }]}>
         <AppText variant="title" style={styles.flex}>
           {t.speed}

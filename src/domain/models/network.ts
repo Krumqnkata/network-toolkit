@@ -43,6 +43,20 @@ export interface WifiLink {
   security: WifiSecurity | null;
 }
 
+export interface EthernetState {
+  /** An adapter is plugged in. */
+  adapter: boolean;
+  /** The cable has a link. */
+  linkUp: boolean;
+  /** The router gave an IPv4 address over the cable. */
+  hasAddress: boolean;
+  /** Android uses the cable for the internet. */
+  active: boolean;
+  /** Android checked that the cable reaches the internet. */
+  validated: boolean;
+  gateway: string | null;
+}
+
 export interface NetworkSnapshot {
   timestamp: number;
   transport: TransportType;
@@ -72,4 +86,10 @@ export interface NetworkSnapshot {
   deviceName: string | null;
   locationPermission: boolean;
   locationEnabled: boolean;
+  /** Airplane mode is on (null when Android did not say). */
+  airplaneMode?: boolean | null;
+  /** The Wi-Fi switch; it can be on while no network is joined. */
+  wifiEnabled?: boolean | null;
+  /** A wired adapter (USB-C Ethernet), whether or not it is the active network. */
+  ethernet?: EthernetState | null;
 }
