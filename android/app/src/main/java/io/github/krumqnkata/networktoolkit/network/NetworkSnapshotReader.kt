@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import java.net.Inet4Address
 import java.net.Inet6Address
+import java.net.NetworkInterface
 
 /**
  * Reads the current network state from ConnectivityManager, LinkProperties
@@ -70,8 +71,50 @@ class NetworkSnapshotReader(context: Context) {
             deviceName = deviceName(),
             locationPermission = hasFineLocation(),
             locationEnabled = isLocationEnabled(),
+            airplaneMode = isAirplaneMode(),
+            wifiEnabled = runCatching { wifiManager?.isWifiEnabled }.getOrNull(),
+            ethernet = readEthernet(network),
         )
     }
+
+    /**
+     * A USB-C Ethernet adapter shows up as an `eth*` interface, and as a wired
+     * network once the cable has a link. Read both, so the app can tell "no
+     * adapter", "no cable link", "no address" and "cable without internet".
+     */
+    @Suppress("DEPRECATION") // allNetworks: the only way to see a wired network that is not the default one.
+    private fun readEthernet(active: android.net.Network?): EthernetState? {
+        val interfaces = runCatching { NetworkInterface.getNetworkInterfaces()?.toList() }
+            .getOrNull()
+            .orEmpty()
+            .filter { it.name.startsWith("eth") }
+        val manager = connectivity
+        val wired = manager?.allNetworks?.firstOrNull {
+            manager.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true
+        }
+        if (interfaces.isEmpty() && wired == null) return null
+        val caps = wired?.let { manager?.getNetworkCapabilities(it) }
+        val link = wired?.let { manager?.getLinkProperties(it) }
+        val interfaceUp = interfaces.any { runCatching { it.isUp }.getOrDefault(false) }
+        val interfaceAddress = interfaces.any { iface ->
+            runCatching { iface.inetAddresses.toList().any { it is Inet4Address && !it.isLinkLocalAddress } }
+                .getOrDefault(false)
+        }
+        return EthernetState(
+            adapter = true,
+            linkUp = interfaceUp || wired != null,
+            hasAddress = link?.linkAddresses?.any { it.address is Inet4Address && !it.address.isLinkLocalAddress } == true ||
+                interfaceAddress,
+            active = wired != null && wired == active,
+            validated = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true,
+            gateway = link?.let(::gatewaysOf)?.firstOrNull(),
+        )
+    }
+
+    private fun isAirplaneMode(): Boolean? =
+        runCatching {
+            Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) != 0
+        }.getOrNull()
 
     private fun transportOf(caps: NetworkCapabilities?): String =
         when {

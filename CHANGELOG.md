@@ -9,6 +9,28 @@ Release notes.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
+### Added
+
+- **Why no internet?** Walks the connection from the phone outwards — airplane
+  mode and Wi-Fi switch, the Wi-Fi, cable or mobile link, the address from the
+  router, the router, the line to the provider, the internet, website names
+  (DNS), a sign-in page and secure websites — and stops at the first part that
+  is broken. Each cause says why in plain words and lists numbered steps to
+  fix it, with a button to the right Android settings screen or the hotel /
+  café sign-in page.
+- Ethernet over USB-C: tells "no adapter", "cable without a link", "no address
+  from the router" and "cable without internet" apart.
+- Finds Private DNS that does not answer, a router whose name server is down,
+  blocked DNS or HTTPS, and a phone clock that is far enough off to break
+  secure websites.
+- "Is it just one website?" checks a single site's name, connection and secure
+  page once the internet itself works.
+- Home shows "Find out why" when there is no internet or a sign-in page.
+- Network snapshot reports airplane mode, the Wi-Fi switch and the wired
+  adapter.
+
 ## [1.4.1] - 2026-11-17
 
 ### Fixed
@@ -497,7 +519,8 @@ failed (see Fixed).
 - Tag-driven release workflow that builds, signs, verifies and publishes the
   APK, AAB and SHA-256 checksums.
 
-[Unreleased]: https://github.com/Krumqnkata/network-toolkit/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/Krumqnkata/network-toolkit/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/Krumqnkata/network-toolkit/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/Krumqnkata/network-toolkit/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Krumqnkata/network-toolkit/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/Krumqnkata/network-toolkit/compare/v1.3.0...v1.3.1
